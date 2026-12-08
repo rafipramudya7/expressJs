@@ -1,7 +1,4 @@
 # Products API
-
-
-
 ## Cara menjalankan
 
 1. Nyalakan database PostgreSQL via Docker:
@@ -46,3 +43,26 @@
 ![alt text](image-14.png)
 ![alt text](image-15.png)
 ![alt text](image-16.png)
+
+## Frontend (React + React Router)
+
+Frontend ada di folder `client/` (Vite + React + React Router) dan memakai API di atas.
+
+### Menjalankan frontend
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Buka: http://localhost:5173 — pastikan API sudah jalan dulu di port 3000 (CORS sudah diaktifkan di `app.js`).
+
+### Halaman
+
+| Path            | Halaman       | Isi                                 |
+|-----------------|---------------|-------------------------------------|
+| `/`             | redirect      | Ke `/products`                      |
+| `/products`     | ProductList   | Daftar produk + tambah, edit, hapus |
+| `/products/:id` | ProductDetail | Detail sesuai ID + link kembali     |
+| `*`             | NotFound      | Pesan 404 + link kembali            |
